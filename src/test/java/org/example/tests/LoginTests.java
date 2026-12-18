@@ -1,12 +1,13 @@
 package org.example.tests;
 
-import org.example.tests.pages.LoginPage;
+import org.example.pages.LoginPage;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
+import java.util.Locale;
 import java.util.stream.Stream;
 
 public class LoginTests extends BaseUiTestForSelenium {
@@ -16,6 +17,11 @@ public class LoginTests extends BaseUiTestForSelenium {
     private static final String BAD_PASSWORD = "badpassword";
 
     private LoginPage loginPage = new LoginPage(getDriver());
+
+    @Override
+    protected Locale browserLocale() {
+        return Locale.US;
+    }
 
     private static Stream<Arguments> argumentsLoginsAndPasswords() {
         return Stream.of(

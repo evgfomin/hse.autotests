@@ -1,4 +1,4 @@
-package org.example.tests.pages;
+package org.example.pages;
 
 import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.Keys;
